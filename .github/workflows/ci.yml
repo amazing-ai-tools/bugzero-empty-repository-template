@@ -121,5 +121,9 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/template-browser" --no-package-lock --no-save playwright@1.58.2
           export NODE_PATH="$RUNNER_TEMP/template-browser/node_modules"
-          "$RUNNER_TEMP/template-browser/node_modules/.bin/playwright" install chromium
+          if [[ "$RUNNER_ENVIRONMENT" == self-hosted ]] && command -v google-chrome >/dev/null; then
+            export PLAYWRIGHT_BROWSER_CHANNEL=chrome
+          else
+            "$RUNNER_TEMP/template-browser/node_modules/.bin/playwright" install chromium
+          fi
           node tests/browser.cjs
